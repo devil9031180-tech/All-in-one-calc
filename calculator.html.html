@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Modern Calculator</title>
+  <style>
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #141e30, #243b55 100%);
+      display: flex; justify-content: center; align-items: center;
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+    .calculator {
+      background: rgba(34,40,49,0.95);
+      border-radius: 1.5rem;
+      box-shadow: 0 16px 36px #1118, 0 5px 12px #0004;
+      width: 350px;
+      padding: 2.2rem 1.1rem 1.4rem 1.1rem; /* Less horizontal padding for display fit */
+      backdrop-filter: blur(6px);
+      border: 1.5px solid #0ff6;
+      position: relative;
+    }
+    .calc-display {
+      width: 100%;
+      box-sizing: border-box;
+      border: none;
+      background: rgba(0,0,0,0.62);
+      color: #0ffad2;
+      font-size: 2.25rem;
+      border-radius: 1em;
+      padding: 0.9em 0.7em;
+      margin-bottom: 1.1em;
+      text-align: right;
+      box-shadow: 0 2px 18px #0ff6 inset;
+      transition: box-shadow 0.2s;
+      letter-spacing: 1px;
+      outline: none;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.7em;
+    }
+    button {
+      padding: 1.05em 0;
+      font-size: 1.27rem;
+      border-radius: 1.2em;
+      border: none;
+      background: linear-gradient(145deg, #03bfc2 10%, #6250db 80%);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 10px #000a, 0 1px 2px #0ff4;
+      transition: background 0.18s, color 0.18s, box-shadow 0.15s, transform 0.15s;
+      outline: none;
+    }
+    button:hover {
+      background: linear-gradient(135deg, #00d9ff 40%, #3624d7 95%);
+      color: #0ffad2;
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 3px 16px #0ff6, 0 2px 4px #111a;
+    }
+    /* Function and operator buttons with accent color */
+    button[onclick^="clear"], button[onclick^="delete"], button[onclick*="Operator"], button[onclick*="Bracket"], button[onclick^="squareRoot"] {
+      background: linear-gradient(145deg, #ff6383 10%, #7429d2 85%);
+    }
+    button[onclick^="clear"]:hover, button[onclick^="delete"]:hover, button[onclick*="Operator"]:hover, button[onclick*="Bracket"]:hover, button[onclick^="squareRoot"]:hover {
+      background: linear-gradient(135deg, #ff799d 30%, #3b44f1 95%);
+      color: #fff;
+    }
+    .span-two {
+      grid-column: span 2;
+      background: linear-gradient(100deg, #00d6c8 40%, #2a72c4 100%);
+    }
+    .span-two:hover {
+      background: linear-gradient(100deg, #57e9dd 20%, #3b4afb 90%);
+      color: #fff;
+    }
+    @media (max-width: 400px) {
+      .calculator { padding: 0.8rem; width: 98vw; }
+      .calc-display { font-size: 1.2rem; }
+      button { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="calculator">
+  <input type="text" id="display" class="calc-display" value="" readonly>
+  <div class="buttons">
+    <button onclick="clearDisplay()">C</button>
+    <button onclick="deleteLast()">DEL</button>
+    <button onclick="appendOperator('%')">%</button>
+    <button onclick="appendOperator('/')">÷</button>
+    <button onclick="appendBracket('(')">(</button>
+    <button onclick="appendBracket(')')">)</button>
+    <button onclick="squareRoot()">√</button>
+    <button onclick="appendOperator('*')">×</button>
+    <button onclick="appendNumber('7')">7</button>
+    <button onclick="appendNumber('8')">8</button>
+    <button onclick="appendNumber('9')">9</button>
+    <button onclick="appendOperator('-')">-</button>
+    <button onclick="appendNumber('4')">4</button>
+    <button onclick="appendNumber('5')">5</button>
+    <button onclick="appendNumber('6')">6</button>
+    <button onclick="appendOperator('+')">+</button>
+    <button onclick="appendNumber('1')">1</button>
+    <button onclick="appendNumber('2')">2</button>
+    <button onclick="appendNumber('3')">3</button>
+    <button onclick="appendNumber('0')" class="span-two">0</button>
+    <button onclick="appendNumber('.')">.</button>
+    <button onclick="calculateResult()">=</button>
+  </div>
+</div>
+<script>
+  let display = document.getElementById('display');
+  function appendNumber(number) { display.value += number; }
+  function appendOperator(operator) {
+    if(display.value !== '') display.value += operator;
+  }
+  function appendBracket(bracket) { display.value += bracket; }
+  function clearDisplay() { display.value = ''; }
+  function deleteLast() { display.value = display.value.slice(0, -1); }
+  function calculateResult() {
+    try {
+      let expression = display.value.replace(/÷/g, '/').replace(/×/g, '*');
+      display.value = eval(expression);
+    } catch {
+      display.value = "Error";
+    }
+  }
+  function squareRoot() {
+    if (display.value !== '') display.value = Math.sqrt(eval(display.value));
+  }
+</script>
+</body>
+</html>
